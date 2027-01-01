@@ -1,7 +1,6 @@
 package dev.kgriffon.capes.mixin;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import dev.kgriffon.capes.MoreCapes;
 import dev.kgriffon.capes.util.CapeCache;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,7 +28,6 @@ public class PlayerSkinTextureDownloaderMixin {
                     capeHash.append(String.format("%08X", image.getPixel(i, 1)));
                 }
                 String finalHash = capeHash.toString().replaceFirst("^0+", "");
-                MoreCapes.LOGGER.info("Cape {} found for the skin {}", finalHash.toLowerCase(), skinHash);
                 CapeCache.registerCape(skinHash, finalHash.toLowerCase());
             } else {
                 CapeCache.registerCape(skinHash, null);

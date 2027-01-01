@@ -3,7 +3,6 @@ package dev.kgriffon.capes.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftProfileTextures;
-import dev.kgriffon.capes.MoreCapes;
 import dev.kgriffon.capes.util.CapeCache;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -46,14 +45,12 @@ public abstract class PlayerSkinProviderMixin {
                 if (textures.cape() != null) {
                     actualCapeHash = textures.cape().getHash();
                 }
-                MoreCapes.LOGGER.info("Old cape {} | New cape {}", actualCapeHash, capeHash);
                 if (capeHash != null && !capeHash.equals(actualCapeHash)) {
                     MinecraftProfileTexture capeTexture = new MinecraftProfileTexture(
                             "https://textures.minecraft.net/texture/" + capeHash,
                             Map.of()
                     );
                     MinecraftProfileTextures newTextures = new MinecraftProfileTextures(textures.skin(), capeTexture, textures.elytra(), textures.signatureState());
-                    MoreCapes.LOGGER.info("Fetching textures again to apply the cape {} for {}", capeHash, profileId);
                     return registerTextures(profileId, newTextures);
                 }
             }
